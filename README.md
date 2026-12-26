@@ -1,6 +1,10 @@
 # SceneHunt
 
-SceneHunt is a movie and TV discovery app you can install. Find something to watch, see where it is streaming, and keep a personal library that works with no connection. There is no account: your library stays on your device.
+Installable movie and TV discovery app with where-to-watch info, a library that works offline, on-device recommendations and new release alerts. Built with React, TypeScript and the TMDB API.
+
+**[Open SceneHunt](https://scene-hunt-movies.vercel.app)**
+
+There is no account to create. Your favourites, watchlist and ratings stay on your device.
 
 ![Home screen](docs/screenshots/home.jpg)
 
