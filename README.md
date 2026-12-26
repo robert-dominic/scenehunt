@@ -2,7 +2,7 @@
 
 Installable movie and TV discovery app with where-to-watch info, a library that works offline, on-device recommendations and new release alerts. Built with React, TypeScript and the TMDB API.
 
-**[Open SceneHunt](https://scene-hunt-movies.vercel.app)**
+**[Open SceneHunt](https://scenehunt.vercel.app)**
 
 [![CI](https://github.com/robert-dominic/scenehunt/actions/workflows/ci.yml/badge.svg)](https://github.com/robert-dominic/scenehunt/actions/workflows/ci.yml)
 
