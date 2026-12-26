@@ -1,106 +1,121 @@
 # SceneHunt
 
-A modern, responsive movie discovery app built with React that lets you browse popular movies, search for your favorites, and manage a personal watchlist.
+SceneHunt is a movie and TV discovery app you can install. Find something to watch, see where it is streaming, and keep a personal library that works with no connection. There is no account: your library stays on your device.
+
+![Home screen](docs/screenshots/home.jpg)
+
+| Title page | Browse | Stats |
+| --- | --- | --- |
+| ![Title page](docs/screenshots/title.jpg) | ![Browse](docs/screenshots/browse.jpg) | ![Stats](docs/screenshots/stats.jpg) |
+
+| Mobile home | Mobile title page | Mobile library |
+| --- | --- | --- |
+| ![Mobile home](docs/screenshots/mobile-home.jpg) | ![Mobile title page](docs/screenshots/mobile-title.jpg) | ![Mobile library](docs/screenshots/mobile-library.jpg) |
 
 ## Features
 
-- **Browse Popular Movies**: Discover trending movies with beautiful posters and ratings
-- **Advanced Search**: Real-time search with debounced input for smooth experience
-- **Movie Details**: Comprehensive movie information including cast, ratings, and backdrops
-- **Favorites Management**: Add/remove movies to/from your personal favorites list
-- **Responsive Design**: Optimized for desktop, tablet, and mobile devices
-- **Loading States**: Skeleton screens and spinners for better user experience
-- **Local Storage**: Your favorites persist between sessions
-- **Toast Notifications**: Color-coded feedback for user actions
+**Discover**
+- Home screen with a rotating trending spotlight, rails for trending, popular and top rated titles, and your recent views
+- Browse trending, popular, top rated, now playing and upcoming, for movies and TV, with infinite scroll
+- Filter by genre, year or decade, rating and original language. Filters live in the URL, so they can be shared
+- Search with live suggestions, recent searches and trending titles. Press `/` to jump to it
 
-## Tech Stack
+**Title and person pages**
+- Backdrop art, trailer, cast, crew, seasons, age rating, runtime, where to watch, and similar titles
+- Filmographies by department for everyone in the cast and crew
 
-- **Frontend**: React 19, Vite
-- **Styling**: Tailwind CSS
-- **Icons**: Lucide React
-- **API**: TMDB (The Movie Database)
-- **Routing**: React Router DOM
-- **State Management**: React Hooks + Local Storage
+**Library**
+- Favourites, watchlist, watched marks and ratings out of 10, all with undo
+- Sorting, filtering, and stats: total time watched, favourite genres and rating spread
+- "Because you liked" recommendations. TMDB supplies the candidates; the ranking against your library happens on your device
+- Export and import as JSON, with merge or replace
 
-## Installation
+**New releases**
+- A bell with a count of movies that have opened since your last visit, plus a page for this fortnight's releases and what is coming soon
+- Optional notifications for new movies and for watchlist titles on release day
 
-1. Clone the repository:
+**Everywhere**
+- A Christmas look from 1 December to 1 January, with a switch in Settings
+- Light, dark and device themes
+- Keyboard navigation, screen reader announcements and reduced motion support
+
+## Tech stack
+
+- React 19, TypeScript, React Router 7
+- Tailwind CSS 4, Lucide icons, self-hosted Sofia Sans
+- Vite 7, `vite-plugin-pwa` and Workbox
+- [TMDB API](https://developer.themoviedb.org/)
+
+State, data fetching and the shared poster transition use small local modules and the browser's View Transitions API rather than extra libraries.
+
+## Run locally
+
 ```bash
 git clone https://github.com/robert-dominic/scenehunt.git
 cd scenehunt
-```
-
-2. Install dependencies:
-```bash
 npm install
 ```
 
-3. Get a TMDB API key:
-   - Visit [TMDB](https://www.themoviedb.org/)
-   - Create an account and get your API key
+Create a [TMDB account](https://www.themoviedb.org/), get an API key, and put it in a `.env` file in the project root:
 
-4. Create a `.env` file in the root directory:
 ```env
 VITE_TMDB_API_KEY=your_api_key_here
 ```
 
-5. Start the development server:
-```bash
-npm run dev
-```
+| Command | What it does |
+| --- | --- |
+| `npm run dev` | Starts the development server |
+| `npm run build` | Type-checks, then builds to `dist` |
+| `npm run preview` | Serves the build. Use this to test offline behaviour, since the service worker is off in development |
+| `npm run lint` | Runs ESLint |
+| `npm run typecheck` | Type-checks the app and the service worker |
 
-6. Open [http://localhost:5174](http://localhost:5174) in your browser
-
-## Usage
-
-- **Home Page**: Browse popular movies and featured banner
-- **Search**: Use the search bar to find specific movies
-- **Movie Details**: Click on any movie card to view detailed information
-- **Favorites**: Click the star icon to add/remove movies from favorites
-- **Favorites Page**: Access via the header button to view your saved movies
-
-## API Reference
-
-This app uses The Movie Database (TMDB) API:
-
-- Popular Movies: `GET /3/movie/popular`
-- Search Movies: `GET /3/search/movie`
-- Movie Details: `GET /3/movie/{movie_id}`
-
-## Project Structure
+## Project structure
 
 ```
 src/
-├── components/
-│   ├── Hero.jsx          # Featured movie banner
-│   └── MovieCard.jsx     # Individual movie card
-├── layout/
-│   ├── Header.jsx        # Navigation header with search
-│   └── skeleton.jsx      # Loading skeleton components
-├── pages/
-│   ├── Home.jsx          # Main browse page
-│   ├── Details.jsx       # Movie details page
-│   └── Favorites.jsx     # User favorites page
-├── utils/
-│   └── tmdb.js           # API utility functions
-├── App.jsx               # Main app component with routing
-└── main.jsx              # App entry point
+├── components/   Shared UI
+├── hooks/        Data fetching, URL state, media queries
+├── lib/          TMDB client, filters, recommendations, stats, parsing
+├── pages/        One lazily loaded module per route
+├── store/        Library, settings, history, connectivity and PWA state
+├── types/        TMDB types
+└── sw.ts         Service worker
 ```
 
-## Contributing
+## Deployment
 
-1. Fork the repository
-2. Create a feature branch (`git checkout -b feature/amazing-feature`)
-3. Commit your changes (`git commit -m 'Add amazing feature'`)
-4. Push to the branch (`git push origin feature/amazing-feature`)
-5. Open a Pull Request
+The app is a static site. On Vercel, import the repository and add `VITE_TMDB_API_KEY` as an environment variable. `vercel.json` already handles client-side routing and cache headers. Any other host needs to serve `index.html` for unknown paths, use HTTPS, and send `sw.js` with `Cache-Control: no-cache`.
 
-## Acknowledgments
+Vite puts `VITE_` variables into the browser bundle, so anyone can read the TMDB key on a deployed site. To keep it private, route requests through a small server function.
 
-- [The Movie Database (TMDB)](https://www.themoviedb.org/) for providing the movie data API
-- [Tailwind CSS](https://tailwindcss.com/) for the utility-first CSS framework
-- [Lucide](https://lucide.dev/) for the beautiful icons
+## Install and offline use
 
----
+- **Chrome, Edge, Android:** use the in-app Install button in Settings, or the browser's install option
+- **iPhone and iPad:** in Safari, tap Share, then Add to Home Screen
 
-Built with passion using React and Vite
+| Content | Offline behaviour |
+| --- | --- |
+| App itself | Always opens |
+| Library | Fully usable, including edits. Details and posters are saved when you add a title online |
+| TMDB pages you have opened | Last copy, kept for up to 7 days |
+| Posters and artwork | Kept for up to 30 days |
+| New searches and lists | Explains that you are offline, then loads by itself when you reconnect |
+| Trailers | Need a connection |
+
+### Release alerts
+
+There is no server, so nothing is pushed. The service worker checks TMDB itself:
+
+- **Installed with Chrome or Edge:** about once a day, even while the app is closed. The browser decides the exact timing
+- **Other browsers, including iPhone:** only while the app is open. The bell still catches up on the next visit
+
+When a new version is available, the app asks before it reloads.
+
+## Credits
+
+<img src="public/tmdb-logo.svg" alt="TMDB" width="160">
+
+This product uses the TMDB API but is not endorsed or certified by TMDB.
+
+Streaming availability is provided by [JustWatch](https://www.justwatch.com/).

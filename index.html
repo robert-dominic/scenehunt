@@ -1,14 +1,30 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="dark">
   <head>
     <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <title>SceneHunt: find your next movie or show</title>
+    <meta name="description" content="Discover movies and TV shows, see where to watch them, and keep a library that works offline." />
+    <meta name="theme-color" content="#0b100d" />
+    <meta property="og:title" content="SceneHunt" />
+    <meta property="og:description" content="Discover movies and TV shows, see where to watch them, and keep a library that works offline." />
+    <meta property="og:type" content="website" />
     <link rel="icon" type="image/svg+xml" href="/scene-hunt-logo.svg" />
-    <link rel="stylesheet" href="/src/index.css">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>scenehunt</title>
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="preconnect" href="https://api.themoviedb.org" crossorigin />
+    <link rel="preconnect" href="https://image.tmdb.org" crossorigin />
+    <script>
+      // Sets the theme before first paint so the page never flashes the wrong one.
+      try {
+        var t = (JSON.parse(localStorage.getItem('scenehunt:settings')) || {}).theme;
+        if (t === 'light' || (t === 'system' && !matchMedia('(prefers-color-scheme: dark)').matches))
+          document.documentElement.dataset.theme = 'light';
+      } catch (e) {}
+    </script>
   </head>
   <body>
     <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
+    <noscript>SceneHunt needs JavaScript to run.</noscript>
+    <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

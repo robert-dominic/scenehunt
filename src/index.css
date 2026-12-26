@@ -1,5 +1,308 @@
-@import "tailwindcss";
+@import 'tailwindcss';
 
-button{
-  cursor: pointer;
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+@custom-variant hover (@media (hover: hover) and (pointer: fine) { &:hover });
+
+/* Tokens can be scoped: any element with data-theme re-themes its subtree,
+   which is how hero artwork stays dark inside the light theme. */
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0b100d;
+  --surface: #141b17;
+  --raised: #1e2822;
+  --line: #2b3831;
+  --ink: #eef4f0;
+  --muted: #a0b2a7;
+  --accent: #1b7d44;
+  --accent-hover: #21924f;
+  --accent-text: #62d391;
+  --star: #f5c542;
+  --danger: #ff9285;
+}
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f8f5;
+  --surface: #ffffff;
+  --raised: #e6ede8;
+  --line: #ced9d2;
+  --ink: #101a14;
+  --muted: #50625a;
+  --accent: #1b7d44;
+  --accent-hover: #15673a;
+  --accent-text: #116b36;
+  --star: #a86f00;
+  --danger: #b3261e;
+}
+[data-theme] { color: var(--ink); }
+
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-line: var(--line);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--accent);
+  --color-accent-hover: var(--accent-hover);
+  --color-accent-text: var(--accent-text);
+  --color-star: var(--star);
+  --color-danger: var(--danger);
+  --font-sans: 'Sofia Sans Variable', system-ui, sans-serif;
+  --font-display: 'Sofia Sans Extra Condensed Variable', 'Arial Narrow', sans-serif;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  html {
+    background: var(--bg);
+    -webkit-tap-highlight-color: transparent;
+    scrollbar-gutter: stable;
+  }
+  body {
+    font-family: var(--font-sans);
+    font-size: 1.0625rem;
+    line-height: 1.5;
+    min-height: 100dvh;
+    overflow-x: clip;
+  }
+  button, select, [role='option'] { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+  :focus-visible {
+    outline: 2px solid var(--accent-text);
+    outline-offset: 3px;
+  }
+  main:focus { outline: none; }
+  h1, h2, h3 { text-wrap: balance; }
+  dialog {
+    margin: auto;
+    color: var(--ink);
+  }
+}
+
+@layer components {
+  /* Page gutter: also clears notches in landscape. */
+  .gutter {
+    padding-left: max(var(--gutter), env(safe-area-inset-left));
+    padding-right: max(var(--gutter), env(safe-area-inset-right));
+  }
+  .page {
+    max-width: 100rem;
+    margin-inline: auto;
+    padding-top: calc(env(safe-area-inset-top) + 1.5rem);
+  }
+  @media (min-width: 768px) {
+    .page { padding-top: 6.5rem; }
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    min-height: 2.75rem;
+    padding: 0.5rem 1.125rem;
+    border-radius: 0.5rem;
+    font-weight: 650;
+    line-height: 1.2;
+    transition: transform 140ms var(--ease-out), background-color 140ms ease, color 140ms ease;
+  }
+  .btn:active:not(:disabled) { transform: scale(0.97); }
+  .btn-primary { background: var(--accent); color: #fff; }
+  .btn-quiet { background: var(--raised); color: var(--ink); }
+  .btn-danger { background: var(--raised); color: var(--danger); }
+  .btn:disabled { opacity: 0.5; }
+  .btn[aria-pressed='true'] { background: var(--ink); color: var(--bg); }
+  @media (hover: hover) and (pointer: fine) {
+    .btn-primary:hover { background: var(--accent-hover); }
+    .btn-quiet:hover:not([aria-pressed='true']), .btn-danger:hover { background: var(--line); }
+  }
+
+  .icon-btn {
+    display: inline-grid;
+    place-items: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    flex: none;
+    border-radius: 0.5rem;
+    transition: transform 140ms var(--ease-out), background-color 140ms ease;
+  }
+  .icon-btn:active { transform: scale(0.93); }
+
+  .field {
+    min-height: 2.75rem;
+    border-radius: 0.5rem;
+    border: 1px solid var(--line);
+    background: var(--surface);
+    color: var(--ink);
+    padding-inline: 0.875rem;
+    font-size: 1rem;
+  }
+  select.field {
+    appearance: none;
+    padding-right: 2.25rem;
+    background-image: linear-gradient(45deg, transparent 50%, currentColor 50%), linear-gradient(135deg, currentColor 50%, transparent 50%);
+    background-size: 5px 5px;
+    background-position: calc(100% - 18px) 55%, calc(100% - 13px) 55%;
+    background-repeat: no-repeat;
+  }
+  select.field[data-active='true'] { border-color: var(--accent-text); }
+
+  .heading {
+    font-family: var(--font-display);
+    font-weight: 750;
+    font-size: 1.875rem;
+    line-height: 1.05;
+    letter-spacing: 0.002em;
+  }
+  .page-title {
+    font-family: var(--font-display);
+    font-weight: 800;
+    font-size: clamp(2.75rem, 7vw, 4.5rem);
+    line-height: 0.92;
+  }
+  /* Film titles: tall, tight and upper case, like the one-sheet outside a cinema. */
+  .marquee-title {
+    font-family: var(--font-display);
+    font-weight: 850;
+    line-height: 0.88;
+    text-transform: uppercase;
+    overflow-wrap: anywhere;
+  }
+  .billing-name {
+    font-family: var(--font-display);
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 1.75rem;
+    line-height: 1.1;
+  }
+
+  .rail {
+    display: flex;
+    gap: var(--rail-gap, 0.875rem);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scroll-padding-inline: var(--gutter);
+    scrollbar-width: none;
+    padding-block: 0.375rem;
+  }
+  .rail > * { flex: none; scroll-snap-align: start; }
+  .rail-card { width: clamp(8.25rem, 36vw, 11.5rem); }
+
+  .poster-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(9.25rem, 42vw), 1fr));
+    gap: 1.5rem 0.875rem;
+  }
+  @media (min-width: 768px) {
+    .poster-grid { grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr)); gap: 2rem 1.25rem; }
+  }
+
+  .skeleton {
+    background: var(--raised);
+    border-radius: 0.375rem;
+    animation: pulse-soft 1.4s ease-in-out infinite alternate;
+  }
+
+  .spinner { animation: turn 700ms linear infinite; }
+
+  /* Settings artwork. One 6s cycle: the camera swings up and its reels whip
+     round, one letter of the name rolls through film, then everything rests. */
+  .camera { transform-origin: 45% 70%; animation: camera-tilt 6s infinite; }
+  .reel {
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: reel-spin 6s infinite;
+  }
+  .brand-letter { display: inline-block; animation: letter-rise 800ms var(--ease-out) both; }
+  .film-letter { animation: film-land 6s infinite; }
+  .film-strip { animation: film-roll 6s infinite; }
+
+  .twinkle { animation: twinkle 2.8s ease-in-out infinite; }
+  .snow-fall { animation: snow-fall linear infinite; }
+
+  .rise { animation: rise 420ms var(--ease-out) both; }
+
+  .notice {
+    transition: transform 260ms var(--ease-out), opacity 200ms ease;
+    @starting-style {
+      opacity: 0;
+      transform: translateY(100%);
+    }
+  }
+
+  .modal {
+    opacity: 0;
+    transform: scale(0.97);
+    transition: opacity 180ms ease, transform 180ms var(--ease-out), overlay 180ms allow-discrete, display 180ms allow-discrete;
+  }
+  .modal[open] {
+    opacity: 1;
+    transform: none;
+    @starting-style {
+      opacity: 0;
+      transform: scale(0.97);
+    }
+  }
+  .modal::backdrop { background: rgb(0 0 0 / 0.8); }
+}
+
+:root { --gutter: 1rem; }
+@media (min-width: 768px) { :root { --gutter: 2.5rem; } }
+
+@keyframes pulse-soft { to { opacity: 0.55; } }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@keyframes turn { to { transform: rotate(1turn); } }
+@keyframes camera-tilt {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.33, 0, 0, 1); }
+  17%, 25% { transform: translate(-2%, -4%) scale(1.07) rotate(-8deg); animation-timing-function: cubic-bezier(0.17, 0, 0, 1); }
+  42%, 100% { transform: none; }
+}
+@keyframes reel-spin {
+  0% { transform: none; animation-timing-function: cubic-bezier(0.33, 0, 0, 1); }
+  17%, 25% { transform: rotate(360deg); animation-timing-function: cubic-bezier(0.17, 0, 0, 1); }
+  42%, 100% { transform: rotate(720deg); }
+}
+/* Five equal cells: the letter, three scenes, and the letter again. */
+@keyframes film-roll {
+  0%, 4% { transform: none; animation-timing-function: cubic-bezier(0.45, 0, 0.2, 1); }
+  30%, 100% { transform: translateY(-80%); }
+}
+@keyframes film-land {
+  0%, 29% { transform: none; }
+  32% { transform: scale(1.1, 0.88); }
+  35% { transform: scale(0.94, 1.08); }
+  38% { transform: scale(1.03, 0.98); }
+  41%, 100% { transform: none; }
+}
+@keyframes letter-rise { from { transform: translateY(105%); } }
+@keyframes twinkle { 50% { opacity: 0.35; } }
+@keyframes snow-fall { from { transform: translate(0, -3%); } 50% { transform: translate(18px, 50%); } to { transform: translate(-6px, 103%); } }
+@keyframes fade-only { from { opacity: 0; } }
+
+/* Route changes: a quick crossfade while the tapped poster travels to its new place. */
+::view-transition-old(root), ::view-transition-new(root) {
+  animation-duration: 180ms;
+}
+::view-transition-group(poster) {
+  animation-duration: 340ms;
+  animation-timing-function: var(--ease-drawer);
+}
+::view-transition-old(poster), ::view-transition-new(poster) {
+  height: 100%;
+  object-fit: cover;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    scroll-behavior: auto !important;
+    transition-property: opacity, color, background-color !important;
+  }
+  .rise { animation: fade-only 200ms ease both; }
+  .skeleton, .twinkle, .camera, .reel, .brand-letter, .film-letter, .film-strip { animation: none; }
+  .snow { display: none; }
+  .spinner { animation-duration: 1.6s; }
+  .btn:active, .icon-btn:active { transform: none !important; }
+  ::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation: none !important; }
 }
