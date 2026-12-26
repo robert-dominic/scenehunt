@@ -1,7 +1,7 @@
 import { createBrowserRouter, Navigate, RouterProvider } from 'react-router-dom';
-import { AppShell } from './components/AppShell';
-import { BootScreen } from './components/BootScreen';
-import { RouteError } from './components/RouteError';
+import { AppShell } from './components/layout/AppShell';
+import { BootScreen } from './components/layout/BootScreen';
+import { RouteError } from './components/layout/RouteError';
 
 const router = createBrowserRouter([
   {

@@ -1,14 +1,16 @@
 import { Link } from 'react-router-dom';
-import { Select } from '../components/FilterBar';
-import { LibraryStats } from '../components/LibraryStats';
-import { Message } from '../components/Message';
-import { Tabs } from '../components/Tabs';
-import { TitleCard } from '../components/TitleCard';
+import { Select } from '../components/browse/FilterBar';
+import { LibraryStats } from '../components/library/LibraryStats';
+import { Message } from '../components/ui/Message';
+import { Tabs } from '../components/ui/Tabs';
+import { TitleCard } from '../components/title/TitleCard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { oneOf, useUrlState } from '../hooks/useUrlState';
 import { formatRuntime, plural, yearOf } from '../lib/format';
 import { genreName } from '../lib/genres';
-import { keyOf, useLibrary, type LibraryEntry, type Shelf } from '../store/library';
+import { keyOf } from '../lib/library';
+import type { LibraryEntry, Shelf } from '../types/library';
+import { useLibrary } from '../store/library';
 
 const VIEWS = ['watchlist', 'favourite', 'watched', 'stats'] as const;
 const SORTS = {

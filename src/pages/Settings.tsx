@@ -1,17 +1,18 @@
 import { useRef, useState, type ReactNode } from 'react';
-import { InstallCard } from '../components/InstallCard';
-import { Modal } from '../components/Modal';
-import { Select } from '../components/FilterBar';
-import { BrandReel } from '../components/BrandReel';
-import { ReleaseAlerts } from '../components/ReleaseAlerts';
-import { Tabs } from '../components/Tabs';
-import { Toggle } from '../components/Toggle';
+import { InstallCard } from '../components/settings/InstallCard';
+import { Modal } from '../components/ui/Modal';
+import { Select } from '../components/browse/FilterBar';
+import { BrandReel } from '../components/brand/BrandReel';
+import { ReleaseAlerts } from '../components/settings/ReleaseAlerts';
+import { Tabs } from '../components/ui/Tabs';
+import { Toggle } from '../components/ui/Toggle';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { downloadLibrary, readBackup } from '../lib/backup';
 import { plural, regionName } from '../lib/format';
 import { isChristmas } from '../lib/season';
 import { clearSearches, clearViews, useRecentSearches, useRecentViews } from '../store/history';
-import { clearLibrary, importLibrary, useLibrary, type Library } from '../store/library';
+import type { Library } from '../types/library';
+import { clearLibrary, importLibrary, useLibrary } from '../store/library';
 import { LANGUAGES, REGIONS, updateSettings, useSettings } from '../store/settings';
 import { toast } from '../store/toast';
 

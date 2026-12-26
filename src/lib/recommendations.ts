@@ -1,5 +1,5 @@
-import type { LibraryEntry, Library } from '../store/library';
-import { keyOf } from '../store/library';
+import type { LibraryEntry, Library } from '../types/library';
+import { keyOf } from './library';
 import type { Title } from '../types/tmdb';
 
 /** How strongly an entry says "more like this". Negative means "less like this". */

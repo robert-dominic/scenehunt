@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react';
-import { ErrorMessage, Message } from '../components/Message';
-import { ReleaseAlerts } from '../components/ReleaseAlerts';
-import { TitleCard, TitleCardSkeleton } from '../components/TitleCard';
-import { TitleRail } from '../components/TitleRail';
+import { ErrorMessage, Message } from '../components/ui/Message';
+import { ReleaseAlerts } from '../components/settings/ReleaseAlerts';
+import { TitleCard, TitleCardSkeleton } from '../components/title/TitleCard';
+import { TitleRail } from '../components/title/TitleRail';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useQuery } from '../hooks/useQuery';
 import { discoverParams, NO_FILTERS } from '../lib/filters';
@@ -10,7 +10,8 @@ import { formatDay, isoDate, regionName } from '../lib/format';
 import { toTitles } from '../lib/parse';
 import { newMovies } from '../lib/releases';
 import { discover } from '../lib/tmdb';
-import { keyOf, useLibrary } from '../store/library';
+import { keyOf } from '../lib/library';
+import { useLibrary } from '../store/library';
 import { markReleasesSeen, releasesRequest, useUnseenReleases } from '../store/releases';
 import { useSettings } from '../store/settings';
 

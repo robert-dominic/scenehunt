@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import { Message } from '../components/Message';
+import { Message } from '../components/ui/Message';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 
 export function Component() {

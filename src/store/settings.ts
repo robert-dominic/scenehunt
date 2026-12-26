@@ -1,3 +1,4 @@
+import { configureClient } from '../lib/tmdb';
 import { createPersistentStore, useStore } from './createStore';
 
 export type Theme = 'light' | 'dark' | 'system';
@@ -48,6 +49,12 @@ export const parseSettings = (raw: unknown): Settings => {
 };
 
 export const settingsStore = createPersistentStore('scenehunt:settings', parseSettings);
+
+// Registered before any other listener, so nobody requests the old language.
+const syncLanguage = () => configureClient({ language: settingsStore.get().language });
+syncLanguage();
+settingsStore.subscribe(syncLanguage);
+
 export const useSettings = () => useStore(settingsStore);
 export const updateSettings = (patch: Partial<Settings>) =>
   settingsStore.set((prev) => ({ ...prev, ...patch }));

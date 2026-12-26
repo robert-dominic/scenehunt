@@ -1,5 +1,5 @@
 import { useParams } from 'react-router-dom';
-import { TitleScreen } from '../components/TitleScreen';
+import { TitleScreen } from '../components/title/TitleScreen';
 
 export function Component() {
   const { id } = useParams();

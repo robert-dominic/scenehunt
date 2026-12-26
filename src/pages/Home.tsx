@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useFestive } from '../hooks/useFestive';
-import { Hero, HeroSkeleton } from '../components/Hero';
-import { ErrorMessage } from '../components/Message';
-import { TitleRail } from '../components/TitleRail';
+import { Hero, HeroSkeleton } from '../components/browse/Hero';
+import { ErrorMessage } from '../components/ui/Message';
+import { TitleRail } from '../components/title/TitleRail';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useQuery } from '../hooks/useQuery';
 import { useVisible } from '../hooks/useVisible';
@@ -14,7 +14,9 @@ import { rankForLibrary, seedsFrom } from '../lib/recommendations';
 import { discover, recommendationsFor, trending, type Request } from '../lib/tmdb';
 import type { MediaType, Paged, RawListItem } from '../types/tmdb';
 import { useRecentViews } from '../store/history';
-import { keyOf, useLibrary, type LibraryEntry } from '../store/library';
+import { keyOf } from '../lib/library';
+import type { LibraryEntry } from '../types/library';
+import { useLibrary } from '../store/library';
 import { useSettings } from '../store/settings';
 
 interface QueryRailProps {

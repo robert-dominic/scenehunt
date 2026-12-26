@@ -1,3 +1,4 @@
+import { configureClient } from '../lib/tmdb';
 import { createStore, useStore } from './createStore';
 
 /** Not handled by the service worker, so an answer proves the network is real. */
@@ -29,6 +30,8 @@ export function reportNetworkFailure() {
   clearTimeout(timer);
   timer = setTimeout(() => void probe(), PROBE_INTERVAL);
 }
+
+configureClient({ onNetworkFailure: reportNetworkFailure });
 
 window.addEventListener('online', () => {
   clearTimeout(timer);

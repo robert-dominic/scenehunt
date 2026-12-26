@@ -4,6 +4,8 @@ Installable movie and TV discovery app with where-to-watch info, a library that 
 
 **[Open SceneHunt](https://scene-hunt-movies.vercel.app)**
 
+[![CI](https://github.com/robert-dominic/scenehunt/actions/workflows/ci.yml/badge.svg)](https://github.com/robert-dominic/scenehunt/actions/workflows/ci.yml)
+
 There is no account to create. Your favourites, watchlist and ratings stay on your device.
 
 ![Home screen](docs/screenshots/home.jpg)
@@ -71,21 +73,35 @@ VITE_TMDB_API_KEY=your_api_key_here
 | `npm run dev` | Starts the development server |
 | `npm run build` | Type-checks, then builds to `dist` |
 | `npm run preview` | Serves the build. Use this to test offline behaviour, since the service worker is off in development |
+| `npm test` | Runs the Playwright tests. Needs Google Chrome installed |
 | `npm run lint` | Runs ESLint |
-| `npm run typecheck` | Type-checks the app and the service worker |
+| `npm run typecheck` | Type-checks the app, service worker and tests |
 
 ## Project structure
 
 ```
 src/
-├── components/   Shared UI
-├── hooks/        Data fetching, URL state, media queries
-├── lib/          TMDB client, filters, recommendations, stats, parsing
-├── pages/        One lazily loaded module per route
-├── store/        Library, settings, history, connectivity and PWA state
-├── types/        TMDB types
-└── sw.ts         Service worker
+├── components/
+│   ├── brand/      Logo, snow and the settings animation
+│   ├── browse/     Spotlight, search, filters, infinite grid
+│   ├── layout/     App shell, navigation, notices
+│   ├── library/    Stats and rating input
+│   ├── media/      Posters, portraits, backdrops
+│   ├── settings/   Install card and release alerts
+│   ├── title/      Title page, cards, rails, trailer
+│   └── ui/         Modal, tabs, toggle, messages
+├── hooks/          Data fetching, URL state, media queries
+├── lib/            TMDB client, filters, recommendations, stats. Never imports from store
+├── pages/          One lazily loaded module per route
+├── store/          Library, settings, history, releases, connectivity, PWA state
+├── types/          TMDB and library types
+└── sw.ts           Service worker
+tests/              Playwright tests and the fake TMDB they run against
 ```
+
+## Tests
+
+`npm test` builds the app and runs it in Chrome against a fake TMDB, so it needs no API key. The tests cover browsing, search, title pages, the library, offline use, release alerts, mobile navigation, and an accessibility scan of the main screens in both themes. GitHub Actions runs them on every push to `main` and every pull request.
 
 ## Deployment
 

@@ -1,8 +1,8 @@
-import { FilterBar, Select } from '../components/FilterBar';
-import { InfiniteGrid } from '../components/InfiniteGrid';
-import { Message } from '../components/Message';
-import { Tabs } from '../components/Tabs';
-import { TitleCard } from '../components/TitleCard';
+import { FilterBar, Select } from '../components/browse/FilterBar';
+import { InfiniteGrid } from '../components/browse/InfiniteGrid';
+import { Message } from '../components/ui/Message';
+import { Tabs } from '../components/ui/Tabs';
+import { TitleCard } from '../components/title/TitleCard';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useInfiniteList } from '../hooks/useQuery';
 import { oneOf, useUrlState } from '../hooks/useUrlState';
@@ -14,7 +14,7 @@ import {
 import { isGenreOf } from '../lib/genres';
 import { toTitles } from '../lib/parse';
 import { discover, trending } from '../lib/tmdb';
-import { keyOf } from '../store/library';
+import { keyOf } from '../lib/library';
 import { useSettings } from '../store/settings';
 
 const LISTS = Object.keys(BROWSE_LISTS) as BrowseList[];

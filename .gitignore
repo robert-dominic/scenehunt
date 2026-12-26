@@ -26,3 +26,8 @@ dist-ssr
 
 # Local design references, not part of the app
 reference/
+
+# Tests
+.e2e-dist/
+playwright-report/
+test-results/

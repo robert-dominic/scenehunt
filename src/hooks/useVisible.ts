@@ -1,4 +1,5 @@
-import { keyOf, useLibrary } from '../store/library';
+import { keyOf } from '../lib/library';
+import { useLibrary } from '../store/library';
 import { useSettings } from '../store/settings';
 import type { Title } from '../types/tmdb';
 

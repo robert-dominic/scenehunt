@@ -1,4 +1,4 @@
-import type { Library } from '../store/library';
+import type { Library } from '../types/library';
 import { genreName } from './genres';
 
 export interface GenreStat {

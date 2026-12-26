@@ -1,18 +1,18 @@
 import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { BackButton } from '../components/BackButton';
-import { ErrorMessage } from '../components/Message';
-import { Portrait } from '../components/Portrait';
-import { Tabs } from '../components/Tabs';
+import { BackButton } from '../components/layout/BackButton';
+import { ErrorMessage } from '../components/ui/Message';
+import { Portrait } from '../components/media/Portrait';
+import { Tabs } from '../components/ui/Tabs';
 import { pathOf } from '../lib/paths';
-import { TitleRail } from '../components/TitleRail';
+import { TitleRail } from '../components/title/TitleRail';
 import { useDocumentTitle } from '../hooks/useDocumentTitle';
 import { useQuery } from '../hooks/useQuery';
 import { formatDate, plural, yearOf } from '../lib/format';
 import { hideBroken, imageUrl } from '../lib/images';
 import { toTitle } from '../lib/parse';
 import { personDetail } from '../lib/tmdb';
-import { keyOf } from '../store/library';
+import { keyOf } from '../lib/library';
 import type { PersonDetail, RawPersonCredit, Title } from '../types/tmdb';
 
 interface FilmographyRow {

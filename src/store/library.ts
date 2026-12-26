@@ -1,5 +1,7 @@
-import type { MediaType, RawDetail, Title } from '../types/tmdb';
-import { isRecord, num, parseLegacyFavourite, parseTitle } from '../lib/parse';
+import type { Library, LibraryEntry, Shelf } from '../types/library';
+import type { RawDetail, Title } from '../types/tmdb';
+import { isKept, keyOf, parseLibrary } from '../lib/library';
+import { parseLegacyFavourite } from '../lib/parse';
 import { detailToTitle, totalRuntime } from '../lib/detail';
 import { fetchJson, titleDetail } from '../lib/tmdb';
 import { imageUrl } from '../lib/images';
@@ -8,47 +10,6 @@ import { onlineStore } from './connectivity';
 import { createPersistentStore, useStore } from './createStore';
 import { settingsStore } from './settings';
 import { toast } from './toast';
-
-export type Shelf = 'favourite' | 'watchlist' | 'watched';
-
-export interface LibraryEntry extends Title {
-  /** Timestamps of when the title joined each shelf. */
-  favourite?: number;
-  watchlist?: number;
-  watched?: number;
-  /** Personal rating, 1 to 10. */
-  rating?: number;
-  /** Total minutes. Absent until details have been fetched. */
-  runtime?: number;
-}
-
-export type Library = Record<string, LibraryEntry>;
-
-export const keyOf = (t: { type: MediaType; id: number }) => `${t.type}:${t.id}`;
-
-const optional = (v: unknown) => num(v) || undefined;
-
-export function parseLibrary(raw: unknown): Library {
-  if (!isRecord(raw)) return {};
-  const library: Library = {};
-  for (const value of Object.values(raw)) {
-    const title = parseTitle(value);
-    if (!title || !isRecord(value)) continue;
-    const rating = Math.round(num(value.rating));
-    const entry: LibraryEntry = {
-      ...title,
-      favourite: optional(value.favourite),
-      watchlist: optional(value.watchlist),
-      watched: optional(value.watched),
-      rating: rating >= 1 && rating <= 10 ? rating : undefined,
-      runtime: typeof value.runtime === 'number' ? Math.max(0, num(value.runtime)) : undefined,
-    };
-    if (isKept(entry)) library[keyOf(entry)] = entry;
-  }
-  return library;
-}
-
-const isKept = (e: LibraryEntry) => Boolean(e.favourite || e.watchlist || e.watched || e.rating);
 
 const libraryStore = createPersistentStore('scenehunt:library', parseLibrary, () =>
   toast('Your browser storage is full, so this change was not saved.', { tone: 'error' }),

@@ -7,7 +7,8 @@ import { discover, fetchJson } from '../lib/tmdb';
 import { isoDate } from '../lib/format';
 import { onlineStore } from './connectivity';
 import { createPersistentStore, createStore, useStore } from './createStore';
-import { getLibrary, keyOf } from './library';
+import { keyOf } from '../lib/library';
+import { getLibrary } from './library';
 import { settingsStore, updateSettings } from './settings';
 import { toast } from './toast';
 
