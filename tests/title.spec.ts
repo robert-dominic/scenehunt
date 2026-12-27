@@ -44,3 +44,14 @@ test('trailer shows a spinner until the player arrives', async ({ page, context 
   await expect(page.getByRole('dialog')).toHaveCount(0);
   await expect(play).toBeFocused();
 });
+
+test('alerts leave on their own, but wait while pointed at', async ({ page }) => {
+  await page.goto('/movie/1');
+  await page.getByRole('button', { name: 'Watchlist', exact: true }).click();
+  const undo = page.getByRole('button', { name: 'Undo' });
+  await undo.hover();
+  await page.waitForTimeout(4600);
+  await expect(undo).toBeVisible();
+  await page.mouse.move(5, 5);
+  await expect(undo).toHaveCount(0, { timeout: 4800 });
+});

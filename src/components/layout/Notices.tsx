@@ -1,4 +1,3 @@
-import type { ReactNode } from 'react';
 import { WifiOff } from 'lucide-react';
 import { useOnline } from '../../store/connectivity';
 import { useStore } from '../../store/createStore';
@@ -6,13 +5,9 @@ import { useRecentViews } from '../../store/history';
 import {
   applyUpdate, dismissInstallBanner, dismissUpdate, promptInstall, useInstall, useUpdateReady,
 } from '../../store/pwa';
-import { dismissToast, toastStore } from '../../store/toast';
-
-const Notice = ({ children, className = '' }: { children: ReactNode; className?: string }) => (
-  <div className={`notice pointer-events-auto flex w-full max-w-md items-center gap-2 rounded-lg border border-line bg-surface py-2 pr-2 pl-4 shadow-lg shadow-black/25 ${className}`}>
-    {children}
-  </div>
-);
+import { toastStore } from '../../store/toast';
+import { Notice } from './Notice';
+import { ToastNotice } from './ToastNotice';
 
 /** Everything that floats above the page: offline state, prompts and toasts. */
 export function Notices() {
@@ -47,19 +42,7 @@ export function Notices() {
             <p className="text-base">Offline. Your library still works.</p>
           </Notice>
         )}
-        {toast && (
-          <Notice key={toast.id} className="min-h-12">
-            <p className={`flex-1 text-base font-medium ${toast.tone === 'error' ? 'text-danger' : ''}`}>{toast.message}</p>
-            {toast.action && (
-              <button
-                className="min-h-11 px-3 font-bold text-accent-text"
-                onClick={() => { dismissToast(); toast.action?.run(); }}
-              >
-                {toast.action.label}
-              </button>
-            )}
-          </Notice>
-        )}
+        {toast && <ToastNotice key={toast.id} toast={toast} />}
       </div>
     </div>
   );
