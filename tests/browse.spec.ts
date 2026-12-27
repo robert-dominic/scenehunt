@@ -67,3 +67,27 @@ test('empty searches and unknown titles explain themselves', async ({ page }) =>
   await page.goto('/not-a-page');
   await expect(page.getByRole('heading', { name: 'Page not found' })).toBeVisible();
 });
+
+for (const [width, height] of [[320, 568], [1366, 650], [1440, 900]] as const) {
+  test(`a very long spotlight title fits at ${width}x${height}`, async ({ page, context }) => {
+    const name = 'The Further Mis-Adventures of Cliff Booth';
+    await context.route('**/3/trending/**', (route) => route.fulfill({
+      headers: { 'access-control-allow-origin': '*' },
+      json: { page: 1, total_pages: 1, total_results: 1, results: [{
+        id: 1, media_type: 'movie', title: name, overview: 'A long story. '.repeat(30), poster_path: '/p.jpg', backdrop_path: '/b.jpg',
+        release_date: '2026-12-01', vote_average: 8, vote_count: 500, genre_ids: [28], original_language: 'en', popularity: 1,
+      }] },
+    }));
+    await page.setViewportSize({ width, height });
+    await page.goto('/');
+    const heading = page.getByRole('region', { name: 'Trending spotlight' }).getByRole('heading', { name });
+    await expect(heading).toBeVisible();
+    const box = await heading.evaluate((el) => {
+      const size = parseFloat(getComputedStyle(el).fontSize);
+      return { top: el.getBoundingClientRect().top, lines: el.scrollHeight / (size * 0.88), hidden: el.scrollHeight - el.clientHeight - size * 0.3 };
+    });
+    expect(box.top).toBeGreaterThan(72); // Clear of the header bar.
+    expect(box.lines).toBeLessThan(3.5);
+    expect(box.hidden).toBeLessThanOrEqual(0); // Nothing clamped away.
+  });
+}

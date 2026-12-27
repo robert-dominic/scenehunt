@@ -22,6 +22,7 @@ import { PersonCard } from '../media/PersonCard';
 import { Poster } from '../media/Poster';
 import { Rail } from '../ui/Rail';
 import { RatingInput } from '../library/RatingInput';
+import { MarqueeTitle } from './MarqueeTitle';
 import { TitleRail } from './TitleRail';
 import { TrailerPlayer } from './TrailerPlayer';
 import { WhereToWatch } from './WhereToWatch';
@@ -97,7 +98,7 @@ function TitleHero({ title, detail }: { title: Title; detail: RawDetail | undefi
           <Poster path={title.poster} title={title.title} sizes="(min-width: 768px) 240px, 108px" eager />
         </div>
         <div className="min-w-0">
-          <h1 className="marquee-title text-[clamp(2.5rem,7vw,6.5rem)]">{title.title}</h1>
+          <MarqueeTitle as="h1" title={title.title} className="text-[max(1.75rem,calc(clamp(2.5rem,7vw,6.5rem)*var(--fit)))]" />
           {/* Height is reserved so late-arriving details do not push the page. */}
           <ul className="mt-2.5 flex min-h-6 flex-wrap items-center gap-x-4 gap-y-1 font-medium md:min-h-7">
             {title.vote > 0 && (

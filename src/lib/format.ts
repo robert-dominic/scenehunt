@@ -1,5 +1,8 @@
 export const yearOf = (date: string | null | undefined) => (date ? date.slice(0, 4) : '');
 
+/** Shrinks display type for long titles. Up to 16 characters keep the full size. */
+export const titleFit = (title: string) => Math.max(0.5, Math.min(1, Math.sqrt(16 / title.length))).toFixed(2);
+
 export const formatRuntime = (minutes: number) => {
   const h = Math.floor(minutes / 60);
   const m = minutes % 60;

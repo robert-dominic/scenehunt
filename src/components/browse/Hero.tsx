@@ -10,6 +10,7 @@ import { keyOf } from '../../lib/library';
 import { toggleShelf, useLibrary } from '../../store/library';
 import { updateSettings, useSettings } from '../../store/settings';
 import { Backdrop, BackdropShade } from '../media/Backdrop';
+import { MarqueeTitle } from '../title/MarqueeTitle';
 import { Logo } from '../brand/Logo';
 import { useFestive } from '../../hooks/useFestive';
 import { ReleasesLink } from '../layout/ReleasesLink';
@@ -84,7 +85,7 @@ export function Hero({ titles }: { titles: Title[] }) {
 
       <div className="gutter relative mx-auto w-full max-w-[100rem] pb-6 md:pb-12">
         <div key={keyOf(title)} role="group" aria-roledescription="slide" aria-label={`${index + 1} of ${titles.length}`} className="rise max-w-3xl">
-          <h2 className="marquee-title line-clamp-3 text-[clamp(3.5rem,9vw,7.5rem)]">{title.title}</h2>
+          <MarqueeTitle as="h2" title={title.title} className="line-clamp-3 text-[calc(clamp(3.5rem,min(9vw,15svh),7.5rem)*var(--fit))]" />
           <p className="mt-3 font-medium">
             {[title.type === 'movie' ? 'Movie' : 'TV', yearOf(title.date), ...title.genres.slice(0, 2).map(genreName)].filter(Boolean).join(', ')}
           </p>
